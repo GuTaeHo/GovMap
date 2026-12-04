@@ -141,9 +141,6 @@ function selectRankSegment(index, system = null) {
     }
   });
   rankSidebar.scrollTop = 0;
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    rankContent.animate([{ opacity: 0.3, transform: 'translateY(5px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 180, easing: 'ease-out' });
-  }
 }
 
 /** 조직도를 이동하지 않고 계급 패널을 위에 표시한다. */
