@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>대한민국 정부 조직도 | GovMap</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="organizations.js"></script>
+  <script defer src="institution-details.js"></script>
+  <script defer src="ranks.js"></script>
+  <script defer src="rank-details-civil.js"></script>
+  <script defer src="rank-details-uniformed.js"></script>
+  <script defer src="extra-ranks.js"></script>
+  <script defer src="public-ranks.js"></script>
+  <script defer src="education-ranks.js"></script>
+  <script defer src="foreign-ranks.js"></script>
+  <script defer src="preferences.js"></script>
+  <script defer src="official-websites.js"></script>
+  <script defer src="sidebar.js"></script>
+  <script defer src="badges.js"></script>
+  <script defer src="chart.js"></script>
+  <script defer src="zoom.js"></script>
+  <script defer src="rank-sidebar.js"></script>
+  <script defer src="segments.js"></script>
+</head>
+<body>
+  <aside id="detail-sidebar" class="detail-sidebar" aria-label="기관 상세 정보" inert>
+    <header class="detail-header">
+      <span>기관 안내</span>
+      <button id="detail-close" type="button" aria-label="닫기">×</button>
+    </header>
+    <div id="detail-content" class="detail-content"></div>
+  </aside>
+  <div id="poster-stage" class="poster-stage">
+    <div id="poster-content" class="poster-content">
+      <button id="rank-toggle" class="sidebar-toggle" type="button" aria-label="공직 체계 사이드바 열기" title="공직 체계" aria-expanded="false" aria-controls="rank-sidebar">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M9 5v14M5.5 9h1M5.5 12h1M5.5 15h1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="view-controls" role="group" aria-label="조직도 보기 방식">
+        <button type="button" id="poster-view" aria-pressed="true">카드 보기</button>
+        <button type="button" id="tree-view" aria-pressed="false">트리 보기</button>
+      </div>
+      <div class="zoom-controls" role="group" aria-label="조직도 확대 및 축소" hidden>
+        <button id="zoom-out" type="button" aria-label="축소" title="축소">−</button>
+        <output id="zoom-level" aria-label="전체 보기 대비 확대 배율">100%</output>
+        <button id="zoom-in" type="button" aria-label="확대" title="확대">+</button>
+        <button id="zoom-fit" type="button" aria-label="전체 보기" title="전체 보기">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <rect x="8" y="8" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+      <main id="viewport" tabindex="0" aria-label="조직도 보기">
+        <svg id="chart" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="chart-title chart-description">
+          <title id="chart-title">대한민국 정부 조직도</title>
+          <desc id="chart-description">입법부, 행정부, 사법부 및 독립기관의 조직과 주요 업무. 2026년 12월 3일 기준.</desc>
+        </svg>
+        <noscript>조직도를 표시하려면 JavaScript를 활성화해 주세요.</noscript>
+      </main>
+    </div>
+  </div>
+  <aside id="rank-sidebar" class="rank-sidebar" aria-labelledby="rank-sidebar-title" inert>
+    <header class="rank-header">
+      <div class="rank-header-top">
+        <h2 id="rank-sidebar-title">공직 체계</h2>
+        <button id="rank-close" type="button" aria-label="공직 체계 닫기">×</button>
+      </div>
+      <div id="rank-segments" class="rank-segments" role="group" aria-label="공직 체계 분류"></div>
+      <div id="rank-subsegments" class="rank-subsegments" role="group" aria-label="하위 공직 체계"></div>
+      <div id="military-branches" class="rank-subsegments military-branches" role="group" aria-label="소속 군" hidden></div>
+    </header>
+    <p class="rank-intro">직위와 계급은 서로 다른 분류입니다. 항목을 선택하면 상세 설명을 확인할 수 있습니다.</p>
+    <div id="rank-content"></div>
+    <footer class="rank-info">
+      <strong>정보 기준일 · 2026.12.03</strong>
+      <p>실선: 소속·통할 / 점선: 자문·심의</p>
+      <p>중앙기관 및 주요 위원회 기준입니다. 지방기관·내부 국·과·일부 부속기관·공공기관은 제외합니다.</p>
+      <p>직위와 계급은 별개이며 다른 체계는 법적 동등 관계가 아닙니다. 아이콘은 식별용 도식입니다.</p>
+      <p>자료: <a href="https://www.law.go.kr/법령/정부조직법" target="_blank" rel="noopener noreferrer">정부조직법</a> · <a href="https://www.org.go.kr/cop/bbs/getInstiChartList.do" target="_blank" rel="noopener noreferrer">정부조직관리정보시스템</a></p>
+    </footer>
+  </aside>
+  <div class="legend-dock" aria-label="기관 유형 범례" id="legend-dock"></div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+name: govmap
+services:
+  web:
+    build: .
+    image: govmap
+    container_name: govmap
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8091:8080"
